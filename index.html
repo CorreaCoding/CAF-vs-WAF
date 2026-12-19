@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AWS CAF vs. WAF: Descomplicando a Nuvem</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css">
@@ -115,6 +115,63 @@ table.vs{width:100%;border-collapse:separate;border-spacing:0 8px;font-size:.85e
 #np.on{display:block}
 #np small{display:block;color:#FF9900;font-weight:800;margin-bottom:6px}
 @media print{.card,.btn{border-width:2px}}
+/* ===== Celular (retrato): slide virtual de 400x800 ===== */
+@media (max-width:700px){
+.reveal{font-size:18px}
+.reveal-viewport{background:linear-gradient(90deg,var(--navy) 0 8px,var(--orange) 8px 12px,var(--bg) 12px)}
+.reveal .slides section{padding-left:14px;box-sizing:border-box}
+.reveal h1{font-size:2.1em}
+.reveal h2{font-size:1.55em;border-bottom-width:4px}
+.reveal p,.reveal li{line-height:1.35}
+.reveal .slide-number{font-size:13px;padding:4px 10px}
+.reveal .progress{height:6px}
+.ghost{font-size:200px;right:-20px;top:-60px;-webkit-text-stroke-width:2px}
+.reveal section.cover p{max-width:100%}
+.two{grid-template-columns:1fr;gap:18px}
+.box{padding:12px 16px;box-shadow:5px 5px 0 var(--navy)}
+.box.o{box-shadow:5px 5px 0 var(--orange)}
+.box svg{max-height:90px}
+.grid{grid-template-columns:repeat(2,1fr);gap:14px}
+.card{font-size:.85em;padding:10px 6px;box-shadow:4px 4px 0 var(--navy)}
+#waf .card{box-shadow:4px 4px 0 var(--orange)}
+.card svg{width:40px;height:40px}
+#caf .card.on,#waf .card.on{transform:translate(4px,4px)}
+.panel{margin-top:16px;padding:12px 16px;font-size:.9em;border-left-width:8px}
+table.vs{font-size:.72em;border-spacing:0 5px}
+.vs th,.vs td{padding:8px 8px}
+.flow{flex-direction:column;align-items:stretch;gap:6px}
+.step{padding:12px 16px;box-shadow:5px 5px 0 var(--navy)}
+.step.o{box-shadow:5px 5px 0 var(--orange)}
+.arrow{text-align:center;transform:rotate(90deg);line-height:1}
+.q{padding:10px 14px;margin:10px 0;box-shadow:4px 4px 0 var(--navy)}
+.q p{font-size:.85em}
+.btn{font-size:.8em;padding:6px 14px;margin:0 8px 4px 0}
+.fb{font-size:.78em}
+.sim-t{grid-template-columns:repeat(2,1fr);gap:8px}
+.sw{font-size:.66em;padding:5px 8px;line-height:1.2}
+.bar{margin:8px 0 2px;height:12px}
+.run{margin:2px 0 6px;padding:5px 18px}
+.sim .lbl{font-size:.75em}
+.run{font-size:.85em}
+.log{grid-template-columns:1fr;font-size:.66em;min-height:0;gap:3px}
+.log div{padding:3px 8px}
+.sim-t+.bar{margin-top:8px}
+.pill{font-size:.75em}
+.me{grid-template-columns:1fr;gap:14px;padding:0;justify-items:start}
+.photo{width:110px;height:110px;border-width:5px;box-shadow:6px 6px 0 var(--navy)}
+.reveal .me h2{font-size:1.6em}
+.role{font-size:1em!important;margin:0 0 8px!important}
+.facts{flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.fact{font-size:.7em;padding:4px 14px}
+.certs{grid-template-columns:1fr;gap:12px}
+.cg{padding:8px 12px 6px;box-shadow:4px 4px 0 var(--navy)}
+.cg.o{box-shadow:4px 4px 0 var(--orange)}
+.me .cg h3{font-size:.8em}
+.me .ci{font-size:.72em;margin:5px 0}
+.ci svg{width:18px;height:18px}
+#np{font-size:15px;padding:12px 16px 16px}
+}
+
 </style>
 </head>
 <body>
@@ -345,7 +402,9 @@ table.vs{width:100%;border-collapse:separate;border-spacing:0 8px;font-size:.85e
 <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
 <script>
-Reveal.initialize({plugins:[RevealNotes],hash:true,controls:true,progress:true,slideNumber:'c/t',keyboard:true,width:1280,height:720,margin:.06,transition:'fade',pdfSeparateFragments:false});
+const mq=window.matchMedia('(max-width:700px)'),mobile=mq.matches;
+mq.addEventListener('change',()=>location.reload());
+Reveal.initialize({plugins:[RevealNotes],hash:true,controls:true,progress:true,slideNumber:'c/t',keyboard:true,width:mobile?400:1280,height:mobile?800:720,margin:mobile?.03:.06,transition:'fade',pdfSeparateFragments:false,scrollActivationWidth:null});
 const np=document.createElement('div');np.id='np';np.setAttribute('aria-live','polite');document.body.appendChild(np);
 function showNotes(){const a=Reveal.getCurrentSlide().querySelector('aside.notes');np.innerHTML='<small>Notas do apresentador (tecla N para fechar)</small>'+(a?a.innerHTML:'Sem notas neste slide.')}
 Reveal.addKeyBinding({keyCode:78,key:'N',description:'Mostrar notas na tela'},()=>{np.classList.toggle('on');if(np.classList.contains('on'))showNotes()});
